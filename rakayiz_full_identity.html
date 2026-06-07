@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0D1E3D;
+  --navy2:#162544;
+  --blue:#3A6FA8;
+  --lightblue:#7AAFD4;
+  --sky:#B8D4E8;
+  --skylight:#D6E8F5;
+  --gold:#B8922A;
+  --gold2:#D4A93C;
+  --gold3:#E8C96B;
+  --white:#FFFFFF;
+  --gray:#F4F6F9;
+  --textgray:#6B7A8D;
+}
+body{font-family:'Cairo',sans-serif;background:#fff;color:var(--navy);overflow-x:hidden}
+
+/* ===== NAV ===== */
+nav{background:var(--navy);padding:0 36px;display:flex;align-items:center;justify-content:space-between;height:78px;position:sticky;top:0;z-index:100;border-bottom:2px solid var(--gold2)}
+.nav-logo{display:flex;align-items:center;gap:13px}
+.nav-logo-svg{width:52px;height:52px;flex-shrink:0}
+.nav-logo-text{display:flex;flex-direction:column}
+.nav-logo-text .n1{font-family:'Tajawal',sans-serif;font-size:17px;font-weight:800;color:#fff;line-height:1.2}
+.nav-logo-text .n2{font-size:11px;color:var(--sky);margin-top:1px}
+.nav-logo-text .n3{font-size:10px;color:var(--gold3);margin-top:1px;font-weight:600}
+nav ul{list-style:none;display:flex;gap:26px}
+nav ul li a{color:rgba(255,255,255,0.82);text-decoration:none;font-size:13.5px;font-weight:500;transition:color .2s;padding-bottom:3px;border-bottom:2px solid transparent}
+nav ul li a:hover{color:var(--gold2);border-bottom-color:var(--gold2)}
+.nav-cta{background:var(--gold2)!important;color:var(--navy)!important;padding:8px 20px;border-radius:6px;font-weight:700!important;border-bottom:none!important}
+.nav-cta:hover{background:var(--gold3)!important}
+
+/* ===== HERO ===== */
+.hero{background:linear-gradient(140deg,var(--navy) 0%,#1a2f55 50%,var(--blue) 100%);min-height:90vh;display:flex;align-items:center;padding:60px 40px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
+.hero-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center;max-width:1100px;margin:0 auto;width:100%;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(212,169,60,0.15);border:1px solid rgba(212,169,60,0.4);color:var(--gold3);padding:6px 16px;border-radius:30px;font-size:13px;font-weight:600;margin-bottom:24px}
+.hero h1{font-family:'Tajawal',sans-serif;font-size:52px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:14px}
+.hero h1 span{color:var(--gold2)}
+.hero p{font-size:15.5px;color:var(--sky);line-height:1.9;margin-bottom:36px}
+.hero-btns{display:flex;gap:13px;flex-wrap:wrap}
+.btn-primary{background:var(--gold2);color:var(--navy);padding:13px 28px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;border:none;cursor:pointer;transition:all .2s;font-family:'Cairo',sans-serif;display:inline-block}
+.btn-primary:hover{background:var(--gold3);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:#fff;padding:13px 28px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid rgba(255,255,255,0.38);cursor:pointer;transition:all .2s;font-family:'Cairo',sans-serif;display:inline-block}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,0.07)}
+.hero-stats{display:flex;gap:36px;margin-top:48px;padding-top:36px;border-top:1px solid rgba(255,255,255,0.11)}
+.stat-num{font-family:'Tajawal',sans-serif;font-size:32px;font-weight:900;color:var(--gold2);display:block}
+.stat-label{font-size:12px;color:var(--sky);margin-top:1px}
+
+/* HERO LOGO BOX */
+.hero-logo-box{background:rgba(255,255,255,0.05);border:1px solid rgba(212,169,60,0.22);border-radius:22px;padding:44px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.hero-logo-name{font-family:'Tajawal',sans-serif;font-size:24px;font-weight:900;color:#fff;line-height:1.35}
+.hero-logo-name span{color:var(--gold2)}
+.hero-logo-taglines{font-size:13px;color:var(--sky);line-height:2;text-align:center}
+.hero-logo-taglines span{color:var(--gold3);font-weight:700}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pill{background:rgba(212,169,60,0.13);border:1px solid rgba(212,169,60,0.3);color:var(--gold3);padding:4px 13px;border-radius:20px;font-size:12px;font-weight:600}
+
+/* SECTIONS */
+section{padding:80px 40px}
+.section-header{text-align:center;margin-bottom:56px}
+.section-tag{display:inline-block;background:rgba(27,79,138,0.08);color:var(--blue);padding:5px 18px;border-radius:30px;font-size:13px;font-weight:600;margin-bottom:12px;border:1px solid rgba(27,79,138,0.18)}
+.section-header h2{font-family:'Tajawal',sans-serif;font-size:38px;font-weight:800;color:var(--navy);margin-bottom:12px}
+.section-header p{font-size:15px;color:var(--textgray);max-width:560px;margin:0 auto;line-height:1.8}
+
+/* SERVICES */
+.services{background:var(--gray)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto}
+.service-card{background:#fff;border-radius:16px;padding:32px 24px;border:1px solid rgba(10,22,40,0.08);transition:all .3s;position:relative;overflow:hidden}
+.service-card::after{content:'';position:absolute;top:0;right:0;width:4px;height:0;background:linear-gradient(180deg,var(--gold2),var(--gold3));transition:height .3s;border-radius:0 16px 0 0}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(10,22,40,0.1)}
+.service-card:hover::after{height:100%}
+.service-icon{width:54px;height:54px;background:var(--navy);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:24px}
+.service-card h3{font-family:'Tajawal',sans-serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.service-card p{font-size:13.5px;color:var(--textgray);line-height:1.8}
+
+/* HOME MAINT */
+.home-maint{background:var(--navy);padding:80px 40px}
+.hm-container{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.hm-left .section-tag{background:rgba(212,169,60,0.14);color:var(--gold3);border-color:rgba(212,169,60,0.3)}
+.hm-left h2{font-family:'Tajawal',sans-serif;font-size:38px;font-weight:800;color:#fff;margin-bottom:14px;line-height:1.3}
+.hm-left h2 span{color:var(--gold2)}
+.hm-left p{font-size:14.5px;color:var(--sky);line-height:1.9;margin-bottom:28px}
+.hm-features{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:30px}
+.hm-feat{display:flex;align-items:center;gap:9px;font-size:13.5px;color:rgba(255,255,255,0.85)}
+.hm-feat::before{content:'✓';width:20px;height:20px;min-width:20px;background:var(--gold2);color:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:11px}
+.hm-right{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.hm-card{background:rgba(255,255,255,0.055);border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:20px 16px;text-align:center;transition:all .2s}
+.hm-card:hover{background:rgba(212,169,60,0.1);border-color:rgba(212,169,60,0.28)}
+.hm-card-icon{font-size:28px;margin-bottom:9px;display:block}
+.hm-card h4{font-size:13.5px;font-weight:700;color:#fff;margin-bottom:4px}
+.hm-card p{font-size:12px;color:var(--sky);line-height:1.6}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1100px;margin:0 auto}
+.why-card{background:var(--gray);border-radius:14px;padding:28px 20px;text-align:center;border:1px solid rgba(10,22,40,0.07)}
+.why-num{font-family:'Tajawal',sans-serif;font-size:42px;font-weight:900;color:var(--gold2);margin-bottom:7px}
+.why-card h4{font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.why-card p{font-size:13px;color:var(--textgray);line-height:1.7}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--blue),var(--navy));padding:80px 40px;text-align:center}
+.cta-section h2{font-family:'Tajawal',sans-serif;font-size:40px;font-weight:800;color:#fff;margin-bottom:14px}
+.cta-section p{font-size:16px;color:var(--sky);margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-btns{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+
+/* CONTACT */
+.contact-container{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact-info h3{font-family:'Tajawal',sans-serif;font-size:26px;font-weight:800;color:var(--navy);margin-bottom:13px}
+.contact-info p{font-size:14.5px;color:var(--textgray);line-height:1.9;margin-bottom:26px}
+.contact-item{display:flex;align-items:center;gap:13px;margin-bottom:14px;padding:14px;background:var(--gray);border-radius:12px}
+.c-icon{width:42px;height:42px;min-width:42px;background:var(--navy);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.c-text strong{display:block;font-size:13.5px;font-weight:700;color:var(--navy)}
+.c-text a{color:var(--blue);text-decoration:none;font-size:13px}
+.c-text a:hover{color:var(--gold2)}
+.c-text span{font-size:13px;color:var(--textgray)}
+.contact-form{background:var(--gray);border-radius:16px;padding:32px}
+.contact-form h3{font-family:'Tajawal',sans-serif;font-size:21px;font-weight:700;color:var(--navy);margin-bottom:20px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 13px;border:1.5px solid rgba(10,22,40,0.12);border-radius:8px;font-size:13.5px;font-family:'Cairo',sans-serif;color:var(--navy);background:#fff;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue)}
+.form-group textarea{height:92px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.submit-btn{width:100%;background:var(--navy);color:#fff;padding:13px;border-radius:8px;font-weight:700;font-size:15px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;transition:background .2s;margin-top:4px}
+.submit-btn:hover{background:var(--blue)}
+
+/* FOOTER */
+footer{background:var(--navy);color:#fff;padding:48px 40px 22px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1100px;margin:0 auto;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,0.09)}
+.footer-brand-name{font-family:'Tajawal',sans-serif;font-size:17px;font-weight:800;color:#fff}
+.footer-brand-slogan{font-size:11px;color:var(--gold3);margin:3px 0 10px}
+.footer-brand p{font-size:13px;color:var(--sky);line-height:1.8;max-width:250px}
+.footer-col h4{font-size:14px;font-weight:700;color:var(--gold2);margin-bottom:14px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:8px}
+.footer-col ul li a{color:rgba(255,255,255,0.68);text-decoration:none;font-size:13px;transition:color .2s}
+.footer-col ul li a:hover{color:var(--gold2)}
+.fc-item{display:flex;align-items:center;gap:8px;margin-bottom:9px;font-size:13px;color:rgba(255,255,255,0.75)}
+.fc-item a{color:rgba(255,255,255,0.75);text-decoration:none}
+.fc-item a:hover{color:var(--gold3)}
+.footer-bottom{max-width:1100px;margin:20px auto 0;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.4)}
+
+.wa-float{position:fixed;bottom:26px;left:26px;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;z-index:999;box-shadow:0 4px 18px rgba(37,211,102,0.45);transition:transform .2s}
+.wa-float:hover{transform:scale(1.1)}
+.notif{position:fixed;bottom:26px;right:50%;transform:translateX(50%);background:var(--navy);color:#fff;padding:13px 24px;border-radius:10px;font-size:13.5px;font-weight:600;display:none;z-index:9999;border:1px solid var(--gold2);box-shadow:0 8px 28px rgba(0,0,0,0.3)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <!-- EXACT LOGO recreation: R (navy) + B (lightblue/sky) + gold diamond base -->
+    <svg class="nav-logo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <!-- R letter - dark navy, building/arrow shape -->
+      <polygon points="15,15 15,85 28,85 28,58 42,58 55,85 70,85 54,55 60,42 60,28 28,28 28,15" fill="#0D1E3D"/>
+      <polygon points="28,28 55,28 60,36 60,44 28,44" fill="#0D1E3D"/>
+      <!-- B letter - light blue, geometric -->
+      <polygon points="68,15 68,85 80,85 80,15" fill="#7AAFD4"/>
+      <polygon points="80,15 100,15 108,22 108,32 100,40 80,40" fill="#7AAFD4"/>
+      <polygon points="80,40 104,40 112,48 112,58 104,66 80,66" fill="#B8D4E8"/>
+      <polygon points="80,66 100,66 108,72 108,82 100,88 80,88 80,66" fill="#7AAFD4"/>
+      <!-- Gold diamond at base center -->
+      <polygon points="55,88 65,102 55,116 45,102" fill="#B8922A"/>
+      <polygon points="55,88 65,102 55,116 45,102" fill="url(#gd)"/>
+      <defs>
+        <linearGradient id="gd" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#D4A93C"/>
+          <stop offset="100%" style="stop-color:#B8922A"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="n1">ركائز البنيان الاستراتيجي</span>
+      <span class="n2">مقاولات عامة | صيانة | إدارة مشاريع</span>
+      <span class="n3">جودة تصنع الفرق | التزام يحقق الرؤية</span>
+    </div>
+  </div>
+  <ul>
+    <li><a href="#services">خدماتنا</a></li>
+    <li><a href="#home-maint">صيانة المنازل</a></li>
+    <li><a href="#whyus">من نحن</a></li>
+    <li><a href="#contact" class="nav-cta">تواصل معنا</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">🏗️ شريكك الموثوق في البناء والصيانة — منطقة عسير</div>
+      <h1>نبني <span>المستقبل</span><br>بأعلى معايير الجودة</h1>
+      <p>ركائز البنيان الاستراتيجي — شركة رائدة في منطقة عسير والمملكة. مقاولات عامة، صيانة منازل، وإدارة مشاريع بجودة تصنع الفرق والتزام يحقق الرؤية.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">احصل على عرض سعر</button>
+        <button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">استكشف خدماتنا</button>
+      </div>
+      <div class="hero-stats">
+        <div><span class="stat-num">+200</span><span class="stat-label">مشروع منجز</span></div>
+        <div><span class="stat-num">15+</span><span class="stat-label">سنة خبرة</span></div>
+        <div><span class="stat-num">98%</span><span class="stat-label">رضا العملاء</span></div>
+        <div><span class="stat-num">24/7</span><span class="stat-label">خدمة مستمرة</span></div>
+      </div>
+    </div>
+
+    <!-- HERO LOGO BOX with full accurate logo -->
+    <div class="hero-logo-box">
+      <svg width="180" height="200" viewBox="0 0 360 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#0D1E3D"/>
+            <stop offset="100%" style="stop-color:#1a2f55"/>
+          </linearGradient>
+          <linearGradient id="hBlue1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#7AAFD4"/>
+            <stop offset="100%" style="stop-color:#5A95C0"/>
+          </linearGradient>
+          <linearGradient id="hBlue2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#B8D4E8"/>
+            <stop offset="100%" style="stop-color:#8FBFD8"/>
+          </linearGradient>
+          <linearGradient id="hGold" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#D4A93C"/>
+            <stop offset="100%" style="stop-color:#B8922A"/>
+          </linearGradient>
+        </defs>
+
+        <!-- ===== R SHAPE (navy) ===== -->
+        <!-- Vertical stem of R -->
+        <rect x="30" y="20" width="38" height="220" rx="6" fill="url(#hNavy)"/>
+        <!-- Top horizontal bar of R -->
+        <rect x="30" y="20" width="120" height="38" rx="6" fill="url(#hNavy)"/>
+        <!-- Middle bar of R -->
+        <rect x="30" y="118" width="105" height="36" rx="6" fill="url(#hNavy)"/>
+        <!-- Curve top of R (right rounded end) -->
+        <ellipse cx="130" cy="77" rx="38" ry="57" fill="url(#hNavy)"/>
+        <ellipse cx="130" cy="77" rx="20" ry="39" fill="#1a2f55" opacity=".7"/>
+        <!-- Leg of R (diagonal) -->
+        <polygon points="100,154 140,240 170,240 130,154" fill="url(#hNavy)"/>
+
+        <!-- ===== B SHAPE (light blue) ===== -->
+        <!-- Vertical stem of B -->
+        <rect x="190" y="20" width="36" height="220" rx="6" fill="url(#hBlue1)"/>
+        <!-- Top bump of B -->
+        <rect x="190" y="20" width="90" height="36" rx="6" fill="url(#hBlue1)"/>
+        <ellipse cx="252" cy="77" rx="36" ry="57" fill="url(#hBlue1)"/>
+        <ellipse cx="252" cy="77" rx="19" ry="39" fill="#1a2f55" opacity=".55"/>
+        <!-- Mid bar of B -->
+        <rect x="190" y="118" width="95" height="34" rx="6" fill="url(#hBlue2)"/>
+        <!-- Bottom bump of B -->
+        <rect x="190" y="152" width="100" height="36" rx="6" fill="url(#hBlue1)"/>
+        <ellipse cx="258" cy="206" rx="38" ry="34" fill="url(#hBlue1)"/>
+        <ellipse cx="258" cy="206" rx="20" ry="18" fill="#1a2f55" opacity=".55"/>
+        <!-- Bottom bar of B -->
+        <rect x="190" y="204" width="95" height="36" rx="6" fill="url(#hBlue1)"/>
+
+        <!-- ===== GOLD DIAMOND (base) ===== -->
+        <polygon points="180,250 210,290 180,330 150,290" fill="url(#hGold)"/>
+      </svg>
+
+      <div class="hero-logo-name">ركائز البنيان<br><span>الاستراتيجي</span></div>
+      <div class="hero-logo-taglines">
+        <span>مقاولات عامة | صيانة | إدارة مشاريع</span><br>
+        <span style="color:var(--gold3)">ثقة تبني المستقبل | جودة تصنع الفرق | التزام يحقق الرؤية</span>
+      </div>
+      <div class="pills">
+        <span class="pill">مقاولات عامة</span>
+        <span class="pill">صيانة</span>
+        <span class="pill">إدارة مشاريع</span>
+      </div>
+      <a href="tel:0580635505" class="btn-primary" style="width:100%;text-align:center">📞 اتصل الآن: 0580635505</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div class="section-tag">خدماتنا</div>
+    <h2>ماذا نقدم لك؟</h2>
+    <p>حلول متكاملة في البناء والصيانة لمنطقة عسير والمملكة بكفاءة عالية ومعايير دولية</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">🏢</div><h3>المقاولات العامة</h3><p>تنفيذ المشاريع الإنشائية الكبرى من الألف إلى الياء — بناء، هيكل، تشطيب — وفق أعلى معايير الجودة والسلامة.</p></div>
+    <div class="service-card"><div class="service-icon">🔧</div><h3>صيانة المنازل</h3><p>خدمة شاملة لصيانة منزلك — كهرباء، سباكة، تكييف، دهانات، وأكثر. فريق يصل إليك في أقرب وقت.</p></div>
+    <div class="service-card"><div class="service-icon">📋</div><h3>إدارة المشاريع</h3><p>إدارة احترافية لمشاريعك الإنشائية من التخطيط حتى التسليم مع الالتزام بالجدول الزمني والميزانية.</p></div>
+    <div class="service-card"><div class="service-icon">🏗️</div><h3>أعمال التشطيب</h3><p>تشطيبات داخلية وخارجية فاخرة — جبس بورد، أرضيات، واجهات — بأيدي حرفيين متخصصين.</p></div>
+    <div class="service-card"><div class="service-icon">⚡</div><h3>الأعمال الكهربائية</h3><p>تمديدات كهربائية، لوحات توزيع، إنارة وأنظمة طاقة شمسية. خدمات آمنة وموثوقة لجميع المباني.</p></div>
+    <div class="service-card"><div class="service-icon">💧</div><h3>أعمال السباكة</h3><p>تمديدات مياه، صرف صحي، ومعالجة تسربات. نضمن سلامة شبكات المياه في منشأتك بكفاءة عالية.</p></div>
+  </div>
+</section>
+
+<!-- HOME MAINTENANCE -->
+<section class="home-maint" id="home-maint">
+  <div class="hm-container">
+    <div class="hm-left">
+      <div class="section-tag">⭐ خدمة متميزة</div>
+      <h2>صيانة منزلك<br><span>في متناول يدك</span></h2>
+      <p>خدمة صيانة منازل متكاملة تشمل كافة الأعمال التي يحتاجها منزلك في عسير وما حولها. فريق من المتخصصين يصل إليك خلال ساعات.</p>
+      <div class="hm-features">
+        <div class="hm-feat">استجابة خلال ساعة</div>
+        <div class="hm-feat">ضمان على الأعمال</div>
+        <div class="hm-feat">أسعار شفافة ومناسبة</div>
+        <div class="hm-feat">فريق مؤهل ومدرب</div>
+        <div class="hm-feat">خدمة 24/7</div>
+        <div class="hm-feat">مواد عالية الجودة</div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="https://wa.me/966580635505" class="btn-primary">💬 احجز عبر واتساب</a>
+        <a href="tel:0580635505" class="btn-outline">📞 اتصل الآن</a>
+      </div>
+    </div>
+    <div class="hm-right">
+      <div class="hm-card"><span class="hm-card-icon">❄️</span><h4>تكييف وتبريد</h4><p>صيانة وتنظيف وإصلاح وحدات التكييف</p></div>
+      <div class="hm-card"><span class="hm-card-icon">🔌</span><h4>كهرباء المنزل</h4><p>إصلاح أعطال، تمديدات، تركيب إضاءة</p></div>
+      <div class="hm-card"><span class="hm-card-icon">🚿</span><h4>سباكة ومياه</h4><p>كشف تسربات، إصلاح أعطال صحية</p></div>
+      <div class="hm-card"><span class="hm-card-icon">🎨</span><h4>دهانات وديكور</h4><p>دهانات داخلية وخارجية وجبس</p></div>
+      <div class="hm-card"><span class="hm-card-icon">🚪</span><h4>نجارة وأبواب</h4><p>إصلاح وتركيب أبواب وخزائن</p></div>
+      <div class="hm-card"><span class="hm-card-icon">🧹</span><h4>عزل وتنظيف</h4><p>عزل أسطح وخزانات وتنظيف شامل</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section style="padding:80px 40px;background:#fff" id="whyus">
+  <div class="section-header">
+    <div class="section-tag">لماذا نحن؟</div>
+    <h2>ما يميزنا عن غيرنا</h2>
+    <p>ثقة تبني المستقبل — نؤمن أن كل مشروع هو شراكة حقيقية مع عملائنا</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-num">15+</div><h4>سنة في السوق</h4><p>خبرة ممتدة تضمن نتائج احترافية مبنية على تجارب ناجحة</p></div>
+    <div class="why-card"><div class="why-num">ISO</div><h4>شهادات جودة</h4><p>معتمدون وفق معايير دولية في جميع أعمالنا الإنشائية</p></div>
+    <div class="why-card"><div class="why-num">24/7</div><h4>خدمة مستمرة</h4><p>فريق طوارئ متاح على مدار الساعة لخدمة صيانة المنازل</p></div>
+    <div class="why-card"><div class="why-num">100%</div><h4>ضمان الأعمال</h4><p>نضمن جميع أعمالنا ونلتزم بإصلاح أي خلل خلال فترة الضمان</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>ابدأ مشروعك اليوم</h2>
+  <p>تواصل مع فريقنا للحصول على استشارة مجانية وعرض سعر تفصيلي</p>
+  <div class="cta-btns">
+    <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">احصل على عرض سعر مجاني</button>
+    <a href="tel:0580635505" class="btn-outline">📞 0580635505</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section style="padding:80px 40px;background:#fff" id="contact">
+  <div class="contact-container">
+    <div class="contact-info">
+      <div class="section-tag" style="margin-bottom:12px">تواصل معنا</div>
+      <h3>نحن هنا لمساعدتك</h3>
+      <p>تواصل معنا الآن للحصول على استشارة مجانية أو حجز خدمة الصيانة المنزلية. فريقنا في منطقة عسير جاهز للرد.</p>
+      <div class="contact-item"><div class="c-icon">📞</div><div class="c-text"><strong>اتصل بنا</strong><a href="tel:0580635505">0580635505</a></div></div>
+      <div class="contact-item"><div class="c-icon">💬</div><div class="c-text"><strong>واتساب</strong><a href="https://wa.me/966580635505">0580635505</a></div></div>
+      <div class="contact-item"><div class="c-icon">✉️</div><div class="c-text"><strong>البريد الإلكتروني</strong><a href="mailto:pqbandar@gmail.com">pqbandar@gmail.com</a></div></div>
+      <div class="contact-item"><div class="c-icon">📍</div><div class="c-text"><strong>الموقع</strong><span>منطقة عسير، المملكة العربية السعودية</span></div></div>
+    </div>
+    <div class="contact-form">
+      <h3>أرسل طلبك</h3>
+      <div class="form-row">
+        <div class="form-group"><label>الاسم الكامل</label><input type="text" placeholder="محمد أحمد"></div>
+        <div class="form-group"><label>رقم الجوال</label><input type="tel" placeholder="05XXXXXXXX"></div>
+      </div>
+      <div class="form-group"><label>نوع الخدمة</label>
+        <select>
+          <option>-- اختر الخدمة --</option>
+          <option>صيانة منزلية</option>
+          <option>مقاولات عامة</option>
+          <option>إدارة مشروع</option>
+          <option>أعمال تشطيب</option>
+          <option>كهرباء وسباكة</option>
+          <option>تكييف وتبريد</option>
+        </select>
+      </div>
+      <div class="form-group"><label>تفاصيل الطلب</label><textarea placeholder="اشرح لنا طلبك بالتفصيل..."></textarea></div>
+      <button class="submit-btn" onclick="showNotif('✅ تم إرسال طلبك! سنتواصل معك على واتساب قريباً')">إرسال الطلب</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+        <svg width="44" height="44" viewBox="0 0 360 400" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="20" width="38" height="220" rx="5" fill="#0D1E3D"/>
+          <rect x="30" y="20" width="120" height="36" rx="5" fill="#0D1E3D"/>
+          <rect x="30" y="118" width="105" height="34" rx="5" fill="#0D1E3D"/>
+          <ellipse cx="130" cy="77" rx="38" ry="57" fill="#0D1E3D"/>
+          <ellipse cx="130" cy="77" rx="20" ry="39" fill="#0a1830"/>
+          <polygon points="100,152 140,240 168,240 128,152" fill="#0D1E3D"/>
+          <rect x="190" y="20" width="34" height="220" rx="5" fill="#7AAFD4"/>
+          <rect x="190" y="20" width="90" height="34" rx="5" fill="#7AAFD4"/>
+          <ellipse cx="252" cy="77" rx="36" ry="55" fill="#7AAFD4"/>
+          <ellipse cx="252" cy="77" rx="19" ry="37" fill="#0a1830" opacity=".5"/>
+          <rect x="190" y="118" width="95" height="32" rx="5" fill="#B8D4E8"/>
+          <rect x="190" y="152" width="100" height="34" rx="5" fill="#7AAFD4"/>
+          <ellipse cx="258" cy="206" rx="38" ry="32" fill="#7AAFD4"/>
+          <ellipse cx="258" cy="206" rx="20" ry="17" fill="#0a1830" opacity=".5"/>
+          <rect x="190" y="204" width="95" height="36" rx="5" fill="#7AAFD4"/>
+          <polygon points="180,250 210,290 180,330 150,290" fill="#B8922A"/>
+        </svg>
+        <div>
+          <div class="footer-brand-name">ركائز البنيان الاستراتيجي</div>
+          <div class="footer-brand-slogan">جودة تصنع الفرق | التزام يحقق الرؤية | ثقة تبني المستقبل</div>
+        </div>
+      </div>
+      <p>شركة رائدة في مجال المقاولات العامة والصيانة وإدارة المشاريع في منطقة عسير والمملكة العربية السعودية.</p>
+    </div>
+    <div class="footer-col">
+      <h4>خدماتنا</h4>
+      <ul>
+        <li><a href="#">المقاولات العامة</a></li>
+        <li><a href="#">صيانة المنازل</a></li>
+        <li><a href="#">إدارة المشاريع</a></li>
+        <li><a href="#">أعمال التشطيب</a></li>
+        <li><a href="#">الكهرباء والسباكة</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#">من نحن</a></li>
+        <li><a href="#">مشاريعنا</a></li>
+        <li><a href="#">شهادات العملاء</a></li>
+        <li><a href="#">وظائف</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <div class="fc-item">📞 <a href="tel:0580635505">0580635505</a></div>
+      <div class="fc-item">💬 <a href="https://wa.me/966580635505">واتساب</a></div>
+      <div class="fc-item" style="font-size:12px">✉️ <a href="mailto:pqbandar@gmail.com">pqbandar@gmail.com</a></div>
+      <div class="fc-item">📍 منطقة عسير، السعودية</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ركائز البنيان الاستراتيجي — جميع الحقوق محفوظة</span>
+    <span>منطقة عسير | مقاولات | صيانة | إدارة مشاريع</span>
+  </div>
+</footer>
+
+<div class="wa-float" onclick="window.open('https://wa.me/966580635505','_blank')" title="تواصل عبر واتساب">💬</div>
+<div class="notif" id="notif"></div>
+
+<script>
+function showNotif(msg){
+  const n=document.getElementById('notif');
+  n.textContent=msg;
+  n.style.display='block';
+  setTimeout(()=>n.style.display='none',4000);
+}
+</script>
+</body>
+</html>
